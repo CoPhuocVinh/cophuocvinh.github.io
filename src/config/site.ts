@@ -55,7 +55,7 @@ export const SITE = {
   fullName: 'Co Phuoc Vinh',
   headerTitle: 'vinhcp.dev',
   description:
-    'Software Engineer in Ho Chi Minh City. I build event-driven data platforms, search services and production web products.',
+    'Senior Backend Developer (Java) at OCB in Ho Chi Minh City. I build banking services, event-driven data platforms and production web products.',
   language: 'en-us',
   locale: 'en-US',
   siteUrl: 'https://cophuocvinh.github.io',
@@ -84,13 +84,14 @@ export const SITE = {
   ] satisfies SiteVersion[],
   /** Homepage "Daily stack" marquee (task 15): first 7 on the top row, the rest on the reversed row. */
   stack: [
+    { name: 'Java', icon: 'openjdk', tone: 'yellow' },
+    { name: 'Spring Boot', icon: 'springboot', tone: 'green' },
     { name: 'TypeScript', icon: 'typescript', tone: 'blue' },
     { name: 'NestJS', icon: 'nestjs', tone: 'red' },
     { name: 'Node.js', icon: 'nodedotjs', tone: 'green' },
     { name: 'Next.js', icon: 'nextdotjs', tone: 'fg' },
     { name: 'RabbitMQ', icon: 'rabbitmq', tone: 'orange' },
     { name: 'Apache Solr', icon: 'apachesolr', tone: 'red' },
-    { name: 'Java', icon: 'openjdk', tone: 'yellow' },
     { name: 'React', icon: 'react', tone: 'cyan' },
     { name: 'MongoDB', icon: 'mongodb', tone: 'green' },
     { name: 'Redis', icon: 'redis', tone: 'red' },

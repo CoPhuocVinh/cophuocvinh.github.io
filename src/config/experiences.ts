@@ -34,9 +34,23 @@ export interface Experience {
   stack: StackTool[];
 }
 
-export type ExperienceEvent = 'career-efl' | 'career-younet' | 'career-fpt' | 'career-mwg' | 'career-fptu';
+export type ExperienceEvent =
+  'career-ocb' | 'career-efl' | 'career-younet' | 'career-fpt' | 'career-mwg' | 'career-fptu';
 
 export const EXPERIENCES: Experience[] = [
+  {
+    org: 'OCB',
+    url: 'https://www.ocb.com.vn',
+    logo: '/static/images/experiences/ocb-logo.png',
+    start: 'Nov 2026',
+    end: 'Present',
+    title: 'Senior Backend Developer (Java)',
+    icon: 'man-technologist',
+    event: 'career-ocb',
+    kind: 'work',
+    tone: 'green',
+    stack: [{ name: 'Java', icon: 'openjdk' }, { name: 'Spring Boot', icon: 'springboot' }, { name: 'Backbase' }],
+  },
   {
     org: 'EFL',
     url: 'https://efl.vn',
@@ -73,7 +87,7 @@ export const EXPERIENCES: Experience[] = [
     url: 'https://younetmedia.com',
     logo: '/static/images/experiences/younetmedia-logo.png',
     start: 'May 2024',
-    end: 'Present',
+    end: 'Oct 2026',
     title: 'Software Engineer',
     icon: 'man-technologist',
     event: 'career-younet',
