@@ -1,0 +1,44 @@
+---
+/**
+ * Homepage: the bento grid (6 columns on desktop, 2 on tablet, 1 on mobile), then Selected projects.
+ * Prerendered; the GitHub card reads the build-time `/api/github/activity.json`.
+ */
+import DailyStackCard from '~/components/home/DailyStackCard.astro';
+import GithubActivityCard from '~/components/home/GithubActivityCard.astro';
+import IntroCard from '~/components/home/IntroCard.astro';
+import NowCard from '~/components/home/NowCard.astro';
+import SectionHeading from '~/components/home/SectionHeading.astro';
+import ProjectCard from '~/components/projects/ProjectCard.astro';
+import ProjectGrid from '~/components/projects/ProjectGrid.astro';
+import { PROJECTS } from '~/config/projects';
+import PageLayout from '~/layouts/PageLayout.astro';
+
+// Only the first selected project spans the row here; the rest pair up. /projects uses `featured` instead.
+const selected = PROJECTS.filter((project) => project.selected);
+---
+
+<PageLayout>
+  <div class="pt-7 pb-16">
+    <section
+      class="bento grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(120px,auto)]"
+      aria-label="Introduction"
+    >
+      <IntroCard class="md:col-span-2 lg:col-span-4 lg:row-span-2 rise" style="--i: 0" />
+      <NowCard class="md:col-span-2 lg:col-span-2 lg:row-span-2 rise" style="--i: 1" />
+      <GithubActivityCard class="md:col-span-2 lg:col-span-4 rise" style="--i: 2" />
+      <DailyStackCard class="md:col-span-2 lg:col-span-2 rise" style="--i: 3" />
+    </section>
+
+    <section aria-labelledby="selected-projects">
+      <SectionHeading
+        id="selected-projects"
+        title="Selected projects"
+        href="/projects"
+        linkLabel={`All ${PROJECTS.length} projects →`}
+      />
+      <ProjectGrid>
+        {selected.map((project, index) => <ProjectCard project={project} variant={index === 0 ? 'featured' : 'framed'} />)}
+      </ProjectGrid>
+    </section>
+  </div>
+</PageLayout>

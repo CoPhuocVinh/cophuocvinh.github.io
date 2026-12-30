@@ -1,0 +1,78 @@
+---
+/** Bento "Now" card: what I am working on, plus a few headline numbers from the resume. */
+import Card from '~/components/ui/Card.astro';
+import { cn } from '~/lib/utils/cn';
+import CardEyebrow from './CardEyebrow.astro';
+
+interface Props {
+  class?: string;
+  style?: string;
+}
+
+const { class: className, style } = Astro.props;
+
+const now = [
+  { tone: 'var(--blue)', what: 'Software Engineer', where: 'YouNet Group', note: 'data pipelines & search' },
+  { tone: 'var(--orange)', what: 'Freelance full-stack', where: 'EFL', note: 'English-learning platform' },
+  { tone: 'var(--purple)', what: 'Side projects', where: 'GitHub', note: 'MCP servers & dev tools' },
+];
+const numbers = [
+  { value: 'Millions', label: 'messages / day' },
+  { value: '10K+', label: 'Solr collections' },
+  { value: '-80%', label: 'stats runtime' },
+  { value: '~6.9K', label: 'tests at EFL' },
+];
+---
+
+<Card class={cn('now flex flex-col gap-4', className)} style={style} data-tilt>
+  <CardEyebrow>
+    <span class="now-dot loop-anim" aria-hidden="true"></span>Now
+    <Fragment slot="end">open to remote</Fragment>
+  </CardEyebrow>
+  <ul class="m-0 flex list-none flex-col gap-3 p-0">
+    {
+      now.map(({ tone, what, where, note }) => (
+        <li class="now-item" style={`--tone: ${tone}`}>
+          <b class="block font-semibold text-fg">{what}</b>
+          <span class="text-fg-soft text-sm">
+            @ <span style="color: var(--tone)">{where}</span> · {note}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <dl class="m-0 mt-auto grid grid-cols-2 gap-2.5">
+    {
+      numbers.map(({ value, label }) => (
+        <div class="rounded-xl border border-line px-3 py-2.5">
+          <dt class="sr-only">{label}</dt>
+          <dd class="m-0 font-bold text-fg text-lg tracking-tight">{value}</dd>
+          <dd class="m-0 font-mono text-[11px] text-fg-soft">{label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</Card>
+
+<style>
+  .now-item {
+    padding-left: 12px;
+    border-left: 2px solid var(--tone);
+  }
+  .now-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--green);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .now-dot {
+      animation: nowPulse 2s ease-in-out infinite;
+    }
+  }
+  @keyframes nowPulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+</style>
