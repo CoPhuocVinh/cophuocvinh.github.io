@@ -55,7 +55,7 @@ export const SITE = {
   fullName: 'Co Phuoc Vinh',
   headerTitle: 'vinhcp.dev',
   description:
-    'Senior Backend Developer (Java) at OCB in Ho Chi Minh City. I build banking services, event-driven data platforms and production web products.',
+    'Software Engineer at OCB in Ho Chi Minh City. I design and build backend systems end to end: banking services, event-driven data platforms and search.',
   language: 'en-us',
   locale: 'en-US',
   siteUrl: 'https://cophuocvinh.github.io',
@@ -87,6 +87,8 @@ export const SITE = {
     { name: 'Java', icon: 'openjdk', tone: 'yellow' },
     { name: 'Spring Boot', icon: 'springboot', tone: 'green' },
     { name: 'TypeScript', icon: 'typescript', tone: 'blue' },
+    { name: 'Python', icon: 'python', tone: 'yellow' },
+    { name: 'Go', icon: 'go', tone: 'cyan' },
     { name: 'NestJS', icon: 'nestjs', tone: 'red' },
     { name: 'Node.js', icon: 'nodedotjs', tone: 'green' },
     { name: 'Next.js', icon: 'nextdotjs', tone: 'fg' },

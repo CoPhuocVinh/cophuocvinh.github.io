@@ -44,7 +44,7 @@ export const EXPERIENCES: Experience[] = [
     logo: '/static/images/experiences/ocb-logo.png',
     start: 'Nov 2026',
     end: 'Present',
-    title: 'Senior Backend Developer (Java)',
+    title: 'Software Engineer',
     icon: 'man-technologist',
     event: 'career-ocb',
     kind: 'work',
